@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carta con Contraseña</title>
+    <link rel="stylesheet" href="estilos.css"> 
+</head>
+<body>
+
+    <div class="corazones">
+        <span>❤️</span>
+        <span>💖</span>
+        <span>💕</span>
+        <span>💘</span>
+        <span>❤️</span>
+        <span>💝</span>
+        <span>💓</span>
+        <span>💞</span>
+        <span>💟</span>
+    </div>
+
+    <div class="carta">
+        <h2>📜 Carta para ti</h2>
+        <p>cual es tu pelicula favorita?</p>
+        <input type="password" id="clave" placeholder="Contraseña">
+        <br>
+        <button onclick="verificar()">Entrar</button>
+    </div>
+
+    <div id="miModal" class="modal">
+        <div class="modal-contenido">
+            <h2>🎉 Bienvenido</h2>
+            <h3>Me querida Lunita, esto es una pequeña parte de todo lo 
+                que significas para mí, pero quiero que sepas que en estos momentos de mi 
+                vida eres de las pocas personas que en verdad me importan, que aprecio, que 
+                respeto, y que quiero mucho. Contigo he vuelto ha tener esos sentimientos que
+                hace tiempo no tenia e inclusive que nunca había experimentado, a tu 
+                lado sigo aprendiendo y creciendo en cosas de todo tipo, y justamente me 
+                alegra que sea gracias a ti. Por mi parte, yo estoy dispuesto a ser y darte 
+                ese apoyo que necesitas tanto en momentos buenos como los malos, prácticamente 
+                busco darte una vida con más sumas que restas jajaja. También, puede que yo no sepa 
+                aun muchas cosas de ti, pero me interesa seguir conociéndote para entenderte y
+                quererte más, si tu me dejas. Y para que sepas, te queda pequeña la frase te quiero, 
+                por eso prefiero la palabra “Te amo”. Por último, no sé hasta donde vamos a llegar, 
+                pero no nos preocupemos por eso y dejémoselo al tiempo.</h3>
+            </p>
+            <button class="cerrar" onclick="cerrarModal()">Cerrar</button>
+        </div>
+    </div>
+    
+    <audio id="backgroundMusic" autoplay loop muted>
+        <source src="gone.mp3" type="audio/mpeg"> 
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <button id="toggleMusic" onclick="toggleMute()">▶️ Activar Música</button>
+
+
+    <script>
+        function verificar() {
+            const clave = document.getElementById("clave").value;
+            const passwordCorrecta = "12345"; // 👉 cambia tu contraseña aquí
+
+            if (clave === passwordCorrecta) {
+                document.getElementById("miModal").style.display = "flex";
+            } else {
+                alert("❌ Contraseña incorrecta");
+            }
+        }
+
+        // Función para cerrar el modal
+        function cerrarModal() {
+            document.getElementById("miModal").style.display = "none";
+        }
+        
+        // Lógica de Control de Música
+        const musicPlayer = document.getElementById('backgroundMusic');
+        const toggleButton = document.getElementById('toggleMusic');
+
+        // Intenta iniciar la reproducción al cargar (necesario para el bucle)
+        document.addEventListener('DOMContentLoaded', () => {
+             musicPlayer.play().catch(error => {
+                // Esto es normal si el navegador bloquea el autoplay silenciado
+                console.log("Autoplay bloqueado. El usuario debe interactuar.");
+            });
+        });
+
+        // Función para activar/desactivar el sonido
+        function toggleMute() {
+            if (musicPlayer.muted) {
+                musicPlayer.muted = false;
+                toggleButton.textContent = '⏸️ Silenciar Música';
+                // Aseguramos que se reproduzca si el 'autoplay' fue bloqueado
+                musicPlayer.play().catch(error => console.log("Reproducción fallida después de unmute."));
+            } else {
+                musicPlayer.muted = true;
+                toggleButton.textContent = '▶️ Activar Música';
+            }
+        }
+    </script>
+</body>
+</html>
